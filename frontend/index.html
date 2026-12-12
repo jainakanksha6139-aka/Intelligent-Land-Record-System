@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Land Intelligence | Smart Land Record System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">⌂</span>
+
+            <div>
+                <h2>LAND INTELLIGENCE</h2>
+                <small>DIGITAL LAND RECORD SYSTEM</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="dashboard.html" class="login-btn">
+            Login / Register
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                SMART LAND RECORD MANAGEMENT
+            </span>
+
+            <h1>
+                Intelligent Land Record
+                <span>Digitisation & Validation</span>
+            </h1>
+
+            <p>
+                A smart digital platform for land document
+                digitisation, information extraction and
+                intelligent record validation.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#features" class="primary-btn">
+                    Explore Platform →
+                </a>
+
+                <a href="#about" class="secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>AI</h3>
+                    <p>OCR Extraction</p>
+                </div>
+
+                <div>
+                    <h3>GIS</h3>
+                    <p>Land Mapping</p>
+                </div>
+
+                <div>
+                    <h3>Smart</h3>
+                    <p>Validation</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- GIS LAND MAP VISUAL -->
+        <div class="hero-image">
+
+            <svg viewBox="0 0 800 560"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width:100%;height:420px;display:block;border-radius:20px;">
+
+                <defs>
+                    <pattern id="grid" width="20" height="20"
+                             patternUnits="userSpaceOnUse">
+                        <path d="M20 0H0V20"
+                              fill="none"
+                              stroke="#ffffff"
+                              stroke-opacity=".2"
+                              stroke-width="1"/>
+                    </pattern>
+                </defs>
+
+                <rect width="800" height="560" fill="#dfe9d7"/>
+
+                <path d="M0 0H800V560H0Z" fill="#dce8d2"/>
+
+                <g stroke="#ffffff" stroke-width="7">
+
+                    <path d="M0 30 L250 60 L220 260 L0 230Z"
+                          fill="#9dbb8b"/>
+
+                    <path d="M250 60 L490 25 L465 245 L220 260Z"
+                          fill="#b5cb9f"/>
+
+                    <path d="M490 25 L800 0 L800 230 L465 245Z"
+                          fill="#89ac7b"/>
+
+                    <path d="M0 230 L220 260 L190 560 L0 560Z"
+                          fill="#b9cea5"/>
+
+                    <path d="M220 260 L465 245 L490 560 L190 560Z"
+                          fill="#91b184"/>
+
+                    <path d="M465 245 L800 230 L800 560 L490 560Z"
+                          fill="#b5c99f"/>
+
+                </g>
+
+                <rect width="800" height="560" fill="url(#grid)"/>
+
+                <!-- LAND ROADS -->
+                <g stroke="#f8f7ed" stroke-width="18" fill="none">
+                    <path d="M-20 300 L820 180"/>
+                    <path d="M360 -20 L330 580"/>
+                </g>
+
+                <g stroke="#b4aa8c" stroke-width="2" fill="none">
+                    <path d="M-20 300 L820 180"/>
+                    <path d="M360 -20 L330 580"/>
+                </g>
+
+                <!-- PLOT MARKERS -->
+                <g fill="#294b38" stroke="#ffffff" stroke-width="4">
+
+                    <circle cx="330" cy="270" r="12"/>
+                    <circle cx="550" cy="350" r="12"/>
+                    <circle cx="670" cy="110" r="12"/>
+
+                </g>
+
+                <!-- PLOT LABELS -->
+                <g fill="#294b38"
+                   font-family="Arial"
+                   font-size="21"
+                   font-weight="bold">
+
+                    <text x="55" y="145">PLOT 01</text>
+                    <text x="290" y="130">PLOT 02</text>
+                    <text x="590" y="95">PLOT 03</text>
+                    <text x="50" y="420">PLOT 04</text>
+                    <text x="280" y="390">PLOT 05</text>
+                    <text x="610" y="450">PLOT 06</text>
+
+                </g>
+
+                <!-- MAP TITLE -->
+                <rect x="25" y="25" width="260" height="48"
+                      rx="9" fill="#ffffff" opacity=".92"/>
+
+                <text x="45" y="56"
+                      fill="#294b38"
+                      font-family="Arial"
+                      font-size="19"
+                      font-weight="bold">
+                    GIS LAND EXPLORER
+                </text>
+
+            </svg>
+
+
+            <div class="image-card">
+
+                <span>✦ Smart Technology</span>
+
+                <h3>Digital Land Records</h3>
+
+                <p>
+                    Secure • Intelligent • Transparent
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+
+            <span>OUR PLATFORM</span>
+
+            <h2>Smart Features for Land Records</h2>
+
+            <p>
+                Digitisation, validation and management in one place.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📄</div>
+
+                <h3>Document Digitisation</h3>
+
+                <p>
+                    Upload scanned land documents and extract
+                    information digitally.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🔍</div>
+
+                <h3>Intelligent Validation</h3>
+
+                <p>
+                    Compare extracted details with available
+                    reference records.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🗺️</div>
+
+                <h3>Land Map Explorer</h3>
+
+                <p>
+                    Explore geographical land information
+                    through interactive maps.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📊</div>
+
+                <h3>Analytics & Reports</h3>
+
+                <p>
+                    View verification statistics and generate
+                    detailed reports.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <h2>Making Land Records Smarter</h2>
+
+        <p>
+            Our project aims to simplify land record digitisation
+            and validation through OCR, data comparison and
+            geographical information technologies.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            Intelligent Land Record Digitisation and Validation
+        </p>
+
+        <small>
+            Academic Minor Project | 2026
+        </small>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
