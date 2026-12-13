@@ -2,319 +2,676 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Land Intelligence | Smart Land Record System</title>
+<title>Intelligent Land Record Digitisation and Validation</title>
 
-    <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f7f0;
+    color: #263d30;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 95px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid #e9e9df;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    background: #294b39;
+    color: white;
+    width: 50px;
+    height: 55px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+}
+
+.logo h2 {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #829080;
+    margin-top: 7px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #35483b;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #879966;
+}
+
+.login-btn {
+    background: #294b39;
+    color: white;
+    padding: 16px 23px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 680px;
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.tag {
+    display: inline-block;
+    background: #e7eddf;
+    color: #527047;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+.hero-content h1 {
+    font-size: clamp(36px, 4vw, 53px);
+    line-height: 1.2;
+    color: #294235;
+    font-weight: 800;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #879968;
+}
+
+.hero-content > p {
+    color: #788578;
+    font-size: 15px;
+    line-height: 2;
+    margin: 25px 0 30px;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 17px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: #294b39;
+    color: white;
+}
+
+.secondary-btn {
+    background: white;
+    border: 1px solid #d6ddce;
+    color: #294b39;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 55px;
+    margin-top: 65px;
+}
+
+.hero-stats h3 {
+    font-size: 23px;
+    color: #294b39;
+}
+
+.hero-stats p {
+    font-size: 11px;
+    color: #879386;
+    margin-top: 10px;
+}
+
+/* LAND VISUAL */
+
+.hero-visual {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    min-height: 440px;
+    background: #dce8d2;
+    box-shadow: 0 20px 50px rgba(41,75,57,.13);
+}
+
+.land-svg {
+    display: block;
+    width: 100%;
+    height: 440px;
+}
+
+.map-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255,255,255,.94);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    color: #294b39;
+}
+
+.map-info {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    padding: 21px;
+    background: rgba(255,255,255,.94);
+    border-radius: 12px;
+}
+
+.map-info span {
+    color: #879968;
+    font-size: 11px;
+}
+
+.map-info h3 {
+    margin: 10px 0;
+    font-size: 17px;
+    color: #294b39;
+}
+
+.map-info p {
+    font-size: 11px;
+    color: #829080;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 85px 7%;
+    background: #fff;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #879968;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #294b39;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #879386;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 28px 23px;
+    border: 1px solid #e9ede5;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(41,75,57,.08);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #e9efe3;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #294b39;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #879386;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 85px 12%;
+    text-align: center;
+    background: #eef1e8;
+}
+
+.about h2 {
+    color: #294b39;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    color: #718071;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 750px;
+    margin: auto;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #243e31;
+    color: white;
+}
+
+footer p {
+    font-size: 13px;
+}
+
+footer small {
+    display: block;
+    color: #b6c7b6;
+    margin-top: 10px;
+    font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .logo h2 {
+        font-size: 12px;
+    }
+
+    .login-btn {
+        padding: 12px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 50px 6%;
+    }
+
+    .hero-stats {
+        gap: 30px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        min-height: 360px;
+    }
+
+    .land-svg {
+        height: 360px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
+<!-- NAVBAR -->
 
-        <div class="logo">
-            <span class="logo-icon">⌂</span>
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">⌂</div>
+
+        <div>
+            <h2>LAND INTELLIGENCE</h2>
+            <small>DIGITAL LAND RECORD SYSTEM</small>
+        </div>
+    </div>
+
+    <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <a href="dashboard.html" class="login-btn">
+        Login / Register
+    </a>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tag">
+            SMART LAND RECORD MANAGEMENT
+        </span>
+
+        <h1>
+            Intelligent Land Record
+            <span>Digitisation & Validation</span>
+        </h1>
+
+        <p>
+            A smart digital platform for land document
+            digitisation, information extraction and
+            intelligent record validation.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#features" class="primary-btn">
+                Explore Platform →
+            </a>
+
+            <a href="#about" class="secondary-btn">
+                Learn More
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
 
             <div>
-                <h2>LAND INTELLIGENCE</h2>
-                <small>DIGITAL LAND RECORD SYSTEM</small>
-            </div>
-        </div>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#about">About</a>
-        </nav>
-
-        <a href="dashboard.html" class="login-btn">
-            Login / Register
-        </a>
-
-    </header>
-
-
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-
-        <div class="hero-content">
-
-            <span class="tag">
-                SMART LAND RECORD MANAGEMENT
-            </span>
-
-            <h1>
-                Intelligent Land Record
-                <span>Digitisation & Validation</span>
-            </h1>
-
-            <p>
-                A smart digital platform for land document
-                digitisation, information extraction and
-                intelligent record validation.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#features" class="primary-btn">
-                    Explore Platform →
-                </a>
-
-                <a href="#about" class="secondary-btn">
-                    Learn More
-                </a>
-
+                <h3>AI</h3>
+                <p>OCR Extraction</p>
             </div>
 
+            <div>
+                <h3>GIS</h3>
+                <p>Land Mapping</p>
+            </div>
 
-            <div class="hero-stats">
-
-                <div>
-                    <h3>AI</h3>
-                    <p>OCR Extraction</p>
-                </div>
-
-                <div>
-                    <h3>GIS</h3>
-                    <p>Land Mapping</p>
-                </div>
-
-                <div>
-                    <h3>Smart</h3>
-                    <p>Validation</p>
-                </div>
-
+            <div>
+                <h3>Smart</h3>
+                <p>Validation</p>
             </div>
 
         </div>
 
-
-        <!-- GIS LAND MAP VISUAL -->
-        <div class="hero-image">
-
-            <svg viewBox="0 0 800 560"
-                 xmlns="http://www.w3.org/2000/svg"
-                 style="width:100%;height:420px;display:block;border-radius:20px;">
-
-                <defs>
-                    <pattern id="grid" width="20" height="20"
-                             patternUnits="userSpaceOnUse">
-                        <path d="M20 0H0V20"
-                              fill="none"
-                              stroke="#ffffff"
-                              stroke-opacity=".2"
-                              stroke-width="1"/>
-                    </pattern>
-                </defs>
-
-                <rect width="800" height="560" fill="#dfe9d7"/>
-
-                <path d="M0 0H800V560H0Z" fill="#dce8d2"/>
-
-                <g stroke="#ffffff" stroke-width="7">
-
-                    <path d="M0 30 L250 60 L220 260 L0 230Z"
-                          fill="#9dbb8b"/>
-
-                    <path d="M250 60 L490 25 L465 245 L220 260Z"
-                          fill="#b5cb9f"/>
-
-                    <path d="M490 25 L800 0 L800 230 L465 245Z"
-                          fill="#89ac7b"/>
-
-                    <path d="M0 230 L220 260 L190 560 L0 560Z"
-                          fill="#b9cea5"/>
-
-                    <path d="M220 260 L465 245 L490 560 L190 560Z"
-                          fill="#91b184"/>
-
-                    <path d="M465 245 L800 230 L800 560 L490 560Z"
-                          fill="#b5c99f"/>
-
-                </g>
-
-                <rect width="800" height="560" fill="url(#grid)"/>
-
-                <!-- LAND ROADS -->
-                <g stroke="#f8f7ed" stroke-width="18" fill="none">
-                    <path d="M-20 300 L820 180"/>
-                    <path d="M360 -20 L330 580"/>
-                </g>
-
-                <g stroke="#b4aa8c" stroke-width="2" fill="none">
-                    <path d="M-20 300 L820 180"/>
-                    <path d="M360 -20 L330 580"/>
-                </g>
-
-                <!-- PLOT MARKERS -->
-                <g fill="#294b38" stroke="#ffffff" stroke-width="4">
-
-                    <circle cx="330" cy="270" r="12"/>
-                    <circle cx="550" cy="350" r="12"/>
-                    <circle cx="670" cy="110" r="12"/>
-
-                </g>
-
-                <!-- PLOT LABELS -->
-                <g fill="#294b38"
-                   font-family="Arial"
-                   font-size="21"
-                   font-weight="bold">
-
-                    <text x="55" y="145">PLOT 01</text>
-                    <text x="290" y="130">PLOT 02</text>
-                    <text x="590" y="95">PLOT 03</text>
-                    <text x="50" y="420">PLOT 04</text>
-                    <text x="280" y="390">PLOT 05</text>
-                    <text x="610" y="450">PLOT 06</text>
-
-                </g>
-
-                <!-- MAP TITLE -->
-                <rect x="25" y="25" width="260" height="48"
-                      rx="9" fill="#ffffff" opacity=".92"/>
-
-                <text x="45" y="56"
-                      fill="#294b38"
-                      font-family="Arial"
-                      font-size="19"
-                      font-weight="bold">
-                    GIS LAND EXPLORER
-                </text>
-
-            </svg>
+    </div>
 
 
-            <div class="image-card">
+    <!-- GIS LAND VISUAL -->
 
-                <span>✦ Smart Technology</span>
+    <div class="hero-visual">
 
-                <h3>Digital Land Records</h3>
-
-                <p>
-                    Secure • Intelligent • Transparent
-                </p>
-
-            </div>
-
+        <div class="map-label">
+            ✦ GIS LAND EXPLORER
         </div>
 
-    </section>
+        <svg class="land-svg"
+             viewBox="0 0 800 560"
+             xmlns="http://www.w3.org/2000/svg">
 
+            <defs>
+                <pattern id="grid" width="30" height="30"
+                         patternUnits="userSpaceOnUse">
+                    <path d="M30 0H0V30"
+                          fill="none"
+                          stroke="#ffffff"
+                          stroke-width="1"
+                          opacity=".3"/>
+                </pattern>
+            </defs>
 
-    <!-- FEATURES SECTION -->
-    <section class="features" id="features">
+            <rect width="800" height="560" fill="#c8d9b9"/>
 
-        <div class="section-heading">
+            <path d="M0 0H800V560H0Z" fill="#dce8d2"/>
 
-            <span>OUR PLATFORM</span>
+            <!-- LAND PARCELS -->
 
-            <h2>Smart Features for Land Records</h2>
+            <g stroke="#ffffff" stroke-width="6">
 
-            <p>
-                Digitisation, validation and management in one place.
-            </p>
+                <path d="M0 30 L240 50 L210 250 L0 230Z"
+                      fill="#8eae7e"/>
 
+                <path d="M240 50 L470 25 L450 245 L210 250Z"
+                      fill="#b5c99f"/>
+
+                <path d="M470 25 L800 0 L800 225 L450 245Z"
+                      fill="#88aa78"/>
+
+                <path d="M0 230 L210 250 L190 560 L0 560Z"
+                      fill="#b4c99e"/>
+
+                <path d="M210 250 L450 245 L470 560 L190 560Z"
+                      fill="#94b383"/>
+
+                <path d="M450 245 L800 225 L800 560 L470 560Z"
+                      fill="#b6cca2"/>
+
+            </g>
+
+            <rect width="800" height="560" fill="url(#grid)"/>
+
+            <!-- ROADS -->
+
+            <g fill="none" stroke="#f9f8ee" stroke-width="22">
+                <path d="M-20 300 L820 180"/>
+                <path d="M360 -20 L330 580"/>
+            </g>
+
+            <g fill="none" stroke="#b9b69e" stroke-width="2">
+                <path d="M-20 300 L820 180"/>
+                <path d="M360 -20 L330 580"/>
+            </g>
+
+            <!-- PLOT MARKERS -->
+
+            <g fill="#294b39" stroke="white" stroke-width="4">
+                <circle cx="330" cy="270" r="13"/>
+                <circle cx="550" cy="350" r="13"/>
+                <circle cx="670" cy="110" r="13"/>
+            </g>
+
+            <!-- PLOT NUMBERS -->
+
+            <g fill="#294b39"
+               font-family="Arial"
+               font-weight="bold"
+               font-size="21">
+
+                <text x="45" y="145">PLOT 01</text>
+                <text x="280" y="125">PLOT 02</text>
+                <text x="590" y="95">PLOT 03</text>
+                <text x="45" y="420">PLOT 04</text>
+                <text x="280" y="395">PLOT 05</text>
+                <text x="600" y="450">PLOT 06</text>
+
+            </g>
+
+        </svg>
+
+        <div class="map-info">
+            <span>✦ SMART TECHNOLOGY</span>
+            <h3>Digital Land Records</h3>
+            <p>Secure • Intelligent • Transparent</p>
         </div>
 
+    </div>
 
-        <div class="feature-grid">
-
-            <div class="feature-card">
-
-                <div class="feature-icon">📄</div>
-
-                <h3>Document Digitisation</h3>
-
-                <p>
-                    Upload scanned land documents and extract
-                    information digitally.
-                </p>
-
-            </div>
+</section>
 
 
-            <div class="feature-card">
+<!-- FEATURES -->
 
-                <div class="feature-icon">🔍</div>
+<section class="features" id="features">
 
-                <h3>Intelligent Validation</h3>
+    <div class="section-heading">
 
-                <p>
-                    Compare extracted details with available
-                    reference records.
-                </p>
+        <span>OUR PLATFORM</span>
 
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">🗺️</div>
-
-                <h3>Land Map Explorer</h3>
-
-                <p>
-                    Explore geographical land information
-                    through interactive maps.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">📊</div>
-
-                <h3>Analytics & Reports</h3>
-
-                <p>
-                    View verification statistics and generate
-                    detailed reports.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ABOUT SECTION -->
-    <section class="about" id="about">
-
-        <h2>Making Land Records Smarter</h2>
+        <h2>Smart Features for Land Records</h2>
 
         <p>
-            Our project aims to simplify land record digitisation
-            and validation through OCR, data comparison and
-            geographical information technologies.
+            Digitisation, validation and management in one place.
         </p>
 
-    </section>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Document Digitisation</h3>
+            <p>
+                Upload scanned land documents and extract
+                information digitally.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Intelligent Validation</h3>
+            <p>
+                Compare extracted details with available
+                reference records.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>Land Map Explorer</h3>
+            <p>
+                Explore geographical land information
+                through mapping technologies.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Analytics & Reports</h3>
+            <p>
+                View verification statistics and generate
+                detailed reports.
+            </p>
+        </div>
+
+    </div>
+
+</section>
 
 
-    <!-- FOOTER -->
-    <footer>
+<!-- ABOUT -->
 
-        <p>
-            Intelligent Land Record Digitisation and Validation
-        </p>
+<section class="about" id="about">
 
-        <small>
-            Academic Minor Project | 2026
-        </small>
+    <h2>Making Land Records Smarter</h2>
 
-    </footer>
+    <p>
+        Our project aims to simplify land record digitisation
+        and validation through OCR, information extraction,
+        data comparison and geographical information technologies.
+    </p>
+
+</section>
 
 
-    <script src="js/script.js"></script>
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        Intelligent Land Record Digitisation and Validation
+    </p>
+
+    <small>
+        B.Tech Minor Project | 2026
+    </small>
+
+</footer>
 
 </body>
 </html>
